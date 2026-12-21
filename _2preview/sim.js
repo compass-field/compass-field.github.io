@@ -10,6 +10,7 @@
     ours: "#2A5594",
     oursLight: "#4E7FC4",
     oursSoft: "#EBF2FC",
+    gold: "#B56F00",
     other: "#C2C8D1",
     otherDark: "#98A1AE",
     grid: "#E3E6EA",
@@ -291,8 +292,8 @@
         txt(rowG, valX + 46, cy + 4, row.note, {
           "text-anchor": "start",
           "font-size": 11,
-          "font-weight": row.ours ? 600 : 400,
-          fill: row.ours ? C.ours : C.muted,
+          "font-weight": row.goldNote ? 750 : row.ours ? 600 : 400,
+          fill: row.goldNote ? C.gold : row.ours ? C.ours : C.muted,
         });
       }
 
@@ -317,7 +318,7 @@
   ];
 
   const RF_POLICIES = [
-    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, note: "0 online VLM" },
+    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, goldNote: true, note: "★ #1 · 0 online VLM" },
     { name: "COMPASS (fixed Wₖ)", val: 83.7, color: C.fixed, ours: true, note: "0 online VLM" },
     { name: "π₀.₅ (our base)", val: 49.5, color: C.otherDark, note: "held-out base" },
     { name: "π₀.₅ (paper)", val: 47.3, color: C.other, note: "best paper policy" },
@@ -376,7 +377,7 @@
       width: 900,
       rowH: 26,
       left: 190,
-      right: 155,
+      right: 195,
       max: 100,
       ticks: [0, 25, 50, 75, 100],
       label: "RoboFollow Avg CR vs. nine paper policy baselines",
@@ -406,7 +407,7 @@
     ["COMPASS-High", C.ours],
   ];
   const MME_LB = [
-    { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, note: "Tied #1 · $0 eval" },
+    { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, goldNote: true, note: "★ Tied #1 · $0 eval" },
     { name: "GigaEvo-Robotics", val: 99.62, color: C.other },
     { name: "Code-as-Memory", val: 99.38, color: C.other },
     { name: "Astra-Guide", val: 97.12, color: C.other },
@@ -426,7 +427,7 @@
       width: 900,
       rowH: 27,
       left: 205,
-      right: 175,
+      right: 195,
       max: 100,
       ticks: [0, 25, 50, 75, 100],
       label: "RoboMME official leaderboard",
@@ -469,7 +470,7 @@
     ["COMPASS2-High* (#1)", C.ours],
   ];
   const PLUS_LB = [
-    { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, note: "#1 · ~1.1 rebuilds/ep" },
+    { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, goldNote: true, note: "★ #1 · ~1.1 rebuilds/ep" },
     { name: "ATTEST", val: 58.69, color: C.other, note: "#2" },
     { name: "COMPASS2*", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "#3 · ~0.5 rebuilds/ep" },
     { name: "PoliAct-CA1-Preview", val: 49.81, color: C.other },
@@ -491,7 +492,7 @@
       width: 900,
       rowH: 27,
       left: 205,
-      right: 195,
+      right: 215,
       max: 75,
       ticks: [0, 20, 40, 60],
       label: "RoboMME-Plus official leaderboard",
