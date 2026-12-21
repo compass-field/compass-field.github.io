@@ -8,11 +8,12 @@
     way: "#8EB4E2",
     fixed: "#5584C5",
     ours: "#2A5594",
-    oursLight: "#4B7BC2",
+    oursLight: "#4E7FC4",
     oursSoft: "#EBF2FC",
-    vla: "#A4ACB7",
-    agent: "#86AEDB",
-    code: "#6D8EB8",
+    vla: "#B6BDC6",
+    agent: "#D9A441",
+    code: "#6BA672",
+    codeLight: "#9EC8A3",
     grid: "#E3E6EA",
     axis: "#8A9099",
     ink: "#1D1D1F",
@@ -399,7 +400,8 @@
   const MME_LEGEND_LB = [
     ["Frozen π₀.₅", C.base],
     ["Memory VLAs", C.vla],
-    ["Agent / Code", C.code],
+    ["Online Agent", C.agent],
+    ["Code", C.code],
     ["COMPASS (Demo-Only)", C.oursLight],
     ["COMPASS-High", C.ours],
   ];
@@ -469,8 +471,8 @@
     ["COMPASS2-High*", C.ours],
   ];
   const PLUS_LEGEND_DETAIL = [
-    ["RAX", C.agent],
-    ["ATTEST (#2)", C.code],
+    ["RAX (Code)", C.codeLight],
+    ["ATTEST (#2, Code)", C.code],
     ["COMPASS2* (#3)", C.oursLight],
     ["COMPASS2-High* (#1)", C.ours],
   ];
@@ -507,7 +509,7 @@
       plusSuiteEl,
       ["Counting", "Permanence", "Reference", "Imitation"],
       [
-        { key: "rax", name: "RAX", color: C.agent },
+        { key: "rax", name: "RAX", color: C.codeLight },
         { key: "attest", name: "ATTEST", color: C.code },
         { key: "c2", name: "COMPASS2*", color: C.oursLight, highlight: true },
         { key: "high", name: "COMPASS2-High*", color: C.ours, highlight: true },
