@@ -10,9 +10,9 @@
     ours: "#2A5594",
     oursLight: "#4B7BC2",
     oursSoft: "#EBF2FC",
-    vla: "#9BA3AE",
-    agent: "#7BA5D9",
-    code: "#6C8DB8",
+    vla: "#A4ACB7",
+    agent: "#86AEDB",
+    code: "#6D8EB8",
     grid: "#E3E6EA",
     axis: "#8A9099",
     ink: "#1D1D1F",
@@ -22,11 +22,10 @@
 
   const NOTE_HTML =
     '<span class="sim-pop-title">* Note on COMPASS2</span>' +
-    'The next-generation <span class="sc">C<small>OMPASS</small></span> system is still under active development. ' +
-    'Here, <b><span class="sc">C<small>OMPASS</small></span>2</b> / <b><span class="sc">C<small>OMPASS</small></span>2-High</b> denote a ' +
-    '<b>minimal extension of <span class="sc">C<small>OMPASS</small></span></b> that allows the agent to trigger an ' +
-    '<b>on-demand mid-episode field rebuild</b> when premise checks detect dynamic scene changes or occlusion ' +
-    '(e.g., moving conveyors or cup swaps in RoboMME-Plus), while keeping the frozen π<sub>0.5</sub> policy in closed-loop control between updates.';
+    'Next-generation <span class="sc">C<small>OMPASS</small></span> is still under active development. ' +
+    'Here, <b><span class="sc">C<small>OMPASS</small></span>2</b> is a minimal extension of ' +
+    '<span class="sc">C<small>OMPASS</small></span> that allows the agent to trigger an ' +
+    '<b>on-demand mid-episode field rebuild</b> when dynamic changes or occlusion invalidate the initial field.';
 
   // ---------- shared hover popover for every * marker (HTML + SVG) ----------
   const pop = document.createElement("div");
@@ -40,8 +39,8 @@
     clearTimeout(hideTimer);
     pop.classList.add("show");
     const r = anchorEl.getBoundingClientRect();
-    const pw = pop.offsetWidth || 360;
-    const ph = pop.offsetHeight || 130;
+    const pw = pop.offsetWidth || 350;
+    const ph = pop.offsetHeight || 110;
     let left = r.left + r.width / 2 - pw / 2;
     left = Math.max(12, Math.min(window.innerWidth - pw - 12, left));
     let top = r.top - ph - 10;
@@ -101,8 +100,8 @@
   // ---------- grouped vertical bar chart (matching main.js) ----------
   function groupedBars(container, groups, series, opts) {
     const W = opts.width || 900;
-    const H = opts.height || 280;
-    const m = { l: 44, r: 10, t: 22, b: 36 };
+    const H = opts.height || 265;
+    const m = { l: 44, r: 10, t: 22, b: 34 };
     const svg = el(
       "svg",
       { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "" },
@@ -116,12 +115,12 @@
     const ih = H - m.t - m.b;
     const iw = W - m.l - m.r;
     const gw = iw / groups.length;
-    const pad = gw * (opts.pad || 0.14);
+    const pad = gw * (opts.pad || 0.15);
     const bw = (gw - 2 * pad) / series.length;
     const rects = [];
 
     groups.forEach((g, gi) => {
-      txt(gAxis, m.l + gi * gw + gw / 2, H - 11, g, {
+      txt(gAxis, m.l + gi * gw + gw / 2, H - 10, g, {
         "text-anchor": "middle",
         "font-size": opts.groupFont || 13.5,
         fill: C.ink,
@@ -188,11 +187,11 @@
     return update;
   }
 
-  // ---------- horizontal ranked bar chart ----------
+  // ---------- clean horizontal ranked bar chart ----------
   function horizontalBars(container, rows, opts) {
     const W = opts.width || 900;
-    const rowH = opts.rowH || 29;
-    const m = { l: opts.left || 240, r: opts.right || 220, t: 10, b: 28 };
+    const rowH = opts.rowH || 28;
+    const m = { l: opts.left || 225, r: opts.right || 165, t: 8, b: 26 };
     const H = m.t + rows.length * rowH + m.b;
     const iw = W - m.l - m.r;
     const max = opts.max || 100;
@@ -224,7 +223,7 @@
         },
         gAxis
       );
-      txt(gAxis, x, m.t + rows.length * rowH + 17, tk + "%", {
+      txt(gAxis, x, m.t + rows.length * rowH + 16, tk + "%", {
         "text-anchor": "middle",
         "font-size": 11.5,
         fill: C.muted,
@@ -234,7 +233,7 @@
     rows.forEach((row, i) => {
       const y0 = m.t + i * rowH;
       const cy = y0 + rowH / 2;
-      const bh = row.ours ? 18 : 14;
+      const bh = row.ours ? 18 : 13;
       const rowG = el("g", row.starNote ? { class: "sim-star-row", tabindex: "0" } : {}, gBars);
 
       if (row.ours) {
@@ -253,7 +252,6 @@
       }
 
       if (row.starNote) {
-        // invisible hit area over the entire row so hovering anywhere on COMPASS2* shows the note
         el(
           "rect",
           { x: 2, y: y0 + 1, width: W - 4, height: rowH - 2, rx: 6, fill: "transparent" },
@@ -291,7 +289,7 @@
       });
 
       if (row.note) {
-        txt(rowG, valX + 48, cy + 4, row.note, {
+        txt(rowG, valX + 46, cy + 4, row.note, {
           "text-anchor": "start",
           "font-size": 11,
           "font-weight": row.ours ? 600 : 400,
@@ -305,48 +303,47 @@
     });
   }
 
-  // ---------- S1: RoboFollow (pure COMPASS + all 9 RoboFollow paper Table 1 policy baselines) ----------
+  // ---------- S1: RoboFollow ----------
   const RF_LEGEND_POLICIES = [
-    ["RoboFollow paper policies (Table 1)", C.vla],
-    ["Our frozen π₀.₅ base (held-out)", C.base],
+    ["Paper baselines", C.vla],
+    ["Frozen π₀.₅ (held-out)", C.base],
     ["COMPASS (fixed Wₖ)", C.fixed],
     ["COMPASS (adaptive Wₖ)", C.ours],
   ];
   const RF_LEGEND_ARMS = [
-    ["Base policy (π₀.₅)", C.base],
+    ["Base π₀.₅", C.base],
     ["COMPASS-language", C.lang],
     ["COMPASS-waypoint", C.way],
     ["COMPASS (fixed Wₖ)", C.fixed],
     ["COMPASS (adaptive Wₖ)", C.ours],
   ];
 
-  // Avg CR (%) across S1–S4, L0–L3 (16-cell mean). Paper policies from arXiv:2609.25636 Table 1.
   const RF_POLICIES = [
-    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, note: "IS 97.6 · ES 92.9 · 0 online VLM" },
-    { name: "COMPASS (fixed Wₖ)", val: 83.7, color: C.fixed, ours: true, note: "IS 92.1 · ES 86.1 · 0 online VLM" },
-    { name: "π₀.₅ (our frozen base)", val: 49.5, color: C.base, base: true, note: "Held-out · IS 61.3 · ES 55.9" },
-    { name: "π₀.₅ (paper)", val: 47.3, color: C.vla, note: "Paper · IS 55.7 · ES 53.0" },
-    { name: "ACoT-VLA", val: 42.5, color: C.vla, note: "Paper · IS 53.5 · ES 49.3" },
-    { name: "π₀", val: 38.9, color: C.vla, note: "Paper · IS 48.4 · ES 44.9" },
-    { name: "FAST-WAM", val: 30.3, color: C.vla, note: "Paper · IS 39.3 · ES 35.2" },
-    { name: "LingBot-VLA", val: 27.4, color: C.vla, note: "Paper · IS 35.2 · ES 32.5" },
-    { name: "Motus", val: 27.3, color: C.vla, note: "Paper · IS 36.8 · ES 30.8" },
-    { name: "X-VLA", val: 22.3, color: C.vla, note: "Paper · IS 34.3 · ES 30.9" },
-    { name: "GR00T N1.6", val: 20.5, color: C.vla, note: "Paper · IS 32.7 · ES 25.6" },
-    { name: "OpenVLA-OFT", val: 3.5, color: C.vla, note: "Paper · IS 10.7 · ES 4.2" },
+    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, note: "0 online VLM" },
+    { name: "COMPASS (fixed Wₖ)", val: 83.7, color: C.fixed, ours: true, note: "0 online VLM" },
+    { name: "π₀.₅ (our base)", val: 49.5, color: C.base, base: true, note: "held-out" },
+    { name: "π₀.₅ (paper)", val: 47.3, color: C.vla, note: "best paper policy" },
+    { name: "ACoT-VLA", val: 42.5, color: C.vla },
+    { name: "π₀", val: 38.9, color: C.vla },
+    { name: "FAST-WAM", val: 30.3, color: C.vla },
+    { name: "LingBot-VLA", val: 27.4, color: C.vla },
+    { name: "Motus", val: 27.3, color: C.vla },
+    { name: "X-VLA", val: 22.3, color: C.vla },
+    { name: "GR00T N1.6", val: 20.5, color: C.vla },
+    { name: "OpenVLA-OFT", val: 3.5, color: C.vla },
   ];
 
   const RF_SERIES = [
-    { key: "base", name: "Base policy (π₀.₅)", color: C.base },
+    { key: "base", name: "Base π₀.₅", color: C.base },
     { key: "lang", name: "COMPASS-language", color: C.lang },
     { key: "way", name: "COMPASS-waypoint", color: C.way },
     { key: "fixed", name: "COMPASS (fixed Wₖ)", color: C.fixed },
     { key: "adapt", name: "COMPASS (adaptive Wₖ)", color: C.ours, highlight: true },
   ];
   const RF_OVERALL = {
-    groups: ["Avg IS", "Avg ES", "Avg CR", "Pooled SR (276)"],
+    groups: ["Avg IS", "Avg ES", "Avg CR", "Pooled SR"],
     max: 105,
-    ticks: [0, 25, 50, 75, 100],
+    ticks: [0, 50, 100],
     tickSuffix: "%",
     fmt: (v) => v.toFixed(1),
     data: {
@@ -358,9 +355,9 @@
     },
   };
   const RF_LEVELS = {
-    groups: ["L0 (38)", "L1 (41)", "L2 (87)", "L3 (110)"],
+    groups: ["L0", "L1", "L2", "L3"],
     max: 105,
-    ticks: [0, 25, 50, 75, 100],
+    ticks: [0, 50, 100],
     tickSuffix: "%",
     fmt: (v) => v.toFixed(1),
     data: {
@@ -379,50 +376,50 @@
     setLegend("legend-sim-rf", RF_LEGEND_POLICIES);
     horizontalBars(rfPolEl, RF_POLICIES, {
       width: 900,
-      rowH: 28,
-      left: 200,
-      right: 225,
+      rowH: 26,
+      left: 190,
+      right: 155,
       max: 100,
       ticks: [0, 25, 50, 75, 100],
-      label: "RoboFollow Avg CR comparison against all nine paper policy baselines",
+      label: "RoboFollow Avg CR vs. nine paper policy baselines",
     });
     groupedBars(rfOverallEl, RF_OVERALL.groups, RF_SERIES, {
       width: 900,
-      height: 280,
-      label: "RoboFollow held-out metrics across five arms",
+      height: 265,
+      label: "RoboFollow 5-arm ablation metrics",
     })(RF_OVERALL);
     groupedBars(rfLevelsEl, RF_LEVELS.groups, RF_SERIES, {
       width: 900,
-      height: 280,
-      label: "RoboFollow held-out success rate by difficulty level L0 to L3",
+      height: 265,
+      label: "RoboFollow success rate by level L0 to L3",
     })(RF_LEVELS);
   }
 
-  // ---------- S2: RoboMME Regular (static compile-once, 0 online VLM queries -> COMPASS) ----------
+  // ---------- S2: RoboMME (Regular) ----------
   const MME_LEGEND_LB = [
-    ["Frozen π₀.₅ base", C.base],
+    ["Frozen π₀.₅", C.base],
     ["Memory VLAs", C.vla],
     ["Agent / Code", C.code],
     ["COMPASS (Demo-Only)", C.oursLight],
-    ["COMPASS-High (val-tuned)", C.ours],
+    ["COMPASS-High", C.ours],
   ];
   const MME_LEGEND_SUITE = [
-    ["Frozen π₀.₅ base", C.base],
-    ["ZoeInside-MemVLA (best VLA)", C.vla],
+    ["Frozen π₀.₅", C.base],
+    ["ZoeInside-MemVLA", C.vla],
     ["COMPASS (Demo-Only)", C.oursLight],
-    ["COMPASS-High (val-tuned)", C.ours],
+    ["COMPASS-High", C.ours],
   ];
   const MME_LB = [
     { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, note: "Tied #1 · $0 eval" },
-    { name: "GigaEvo-Robotics (Code)", val: 99.62, color: C.code, note: "Extra rollouts" },
-    { name: "Code-as-Memory (Code)", val: 99.38, color: C.code, note: "25 demos · ee_pose" },
-    { name: "Astra-Guide (Agent+VLA)", val: 97.12, color: C.agent, note: "Online VLM" },
+    { name: "GigaEvo-Robotics", val: 99.62, color: C.code },
+    { name: "Code-as-Memory", val: 99.38, color: C.code },
+    { name: "Astra-Guide", val: 97.12, color: C.agent },
     { name: "COMPASS (Demo-Only)", val: 93.62, color: C.oursLight, ours: true, note: "0 rollouts · $0 eval" },
-    { name: "Embodied-Astra (Agent)", val: 92.12, color: C.agent, note: "Online VLM" },
-    { name: "ZoeInside-MemVLA (VLA)", val: 88.11, color: C.vla, note: "Best VLA (extra data)" },
-    { name: "SimpleMemVLA (VLA, 1×)", val: 79.83, color: C.vla, note: "Best 1× VLA" },
-    { name: "FrameSamp+Modul (VLA, 1×)", val: 44.51, color: C.vla, note: "Perceptual memory" },
-    { name: "π₀.₅ baseline (frozen base)", val: 17.93, color: C.base, base: true, note: "Steered frozen policy" },
+    { name: "Embodied-Astra", val: 92.12, color: C.agent },
+    { name: "ZoeInside-MemVLA", val: 88.11, color: C.vla, note: "best VLA" },
+    { name: "SimpleMemVLA (1×)", val: 79.83, color: C.vla },
+    { name: "FrameSamp+Modul", val: 44.51, color: C.vla },
+    { name: "π₀.₅ baseline", val: 17.93, color: C.base, base: true, note: "frozen base" },
   ];
 
   const mmeLbEl = document.getElementById("chart-sim-mme-lb");
@@ -431,28 +428,27 @@
     setLegend("legend-sim-mme", MME_LEGEND_LB);
     horizontalBars(mmeLbEl, MME_LB, {
       width: 900,
-      rowH: 30,
-      left: 225,
-      right: 195,
+      rowH: 27,
+      left: 205,
+      right: 175,
       max: 100,
       ticks: [0, 25, 50, 75, 100],
-      label: "RoboMME Regular official leaderboard comparison",
+      label: "RoboMME official leaderboard",
     });
 
-    const MME_SUITE_SERIES = [
-      { key: "base", name: "π₀.₅ base", color: C.base },
-      { key: "vla", name: "ZoeInside-MemVLA", color: C.vla },
-      { key: "demo", name: "COMPASS (Demo-Only)", color: C.oursLight, highlight: true },
-      { key: "high", name: "COMPASS-High", color: C.ours, highlight: true },
-    ];
     groupedBars(
       mmeSuiteEl,
       ["Counting", "Permanence", "Reference", "Imitation"],
-      MME_SUITE_SERIES,
-      { width: 900, height: 270, label: "RoboMME Regular suite averages" }
+      [
+        { key: "base", name: "π₀.₅", color: C.base },
+        { key: "vla", name: "ZoeInside-MemVLA", color: C.vla },
+        { key: "demo", name: "COMPASS (Demo-Only)", color: C.oursLight, highlight: true },
+        { key: "high", name: "COMPASS-High", color: C.ours, highlight: true },
+      ],
+      { width: 900, height: 260, label: "RoboMME memory suite averages" }
     )({
       max: 105,
-      ticks: [0, 25, 50, 75, 100],
+      ticks: [0, 50, 100],
       tickSuffix: "%",
       fmt: (v) => v.toFixed(1),
       data: {
@@ -464,32 +460,32 @@
     });
   }
 
-  // ---------- S3: RoboMME-Plus (actual mid-episode rebuild -> COMPASS2* with hover tooltip) ----------
+  // ---------- S3: RoboMME-Plus (COMPASS2* with hover popover) ----------
   const PLUS_LEGEND_LB = [
-    ["Best VLA (ZS)", C.base],
+    ["Best VLA", C.base],
     ["Online Agent", C.agent],
-    ["Code (Hybrid R=10)", C.code],
-    ["COMPASS2* (Clean R=10)", C.oursLight],
-    ["COMPASS2-High* (R=10)", C.ours],
+    ["Code (R=10)", C.code],
+    ["COMPASS2*", C.oursLight],
+    ["COMPASS2-High*", C.ours],
   ];
   const PLUS_LEGEND_DETAIL = [
-    ["RAX (R=10)", C.agent],
-    ["ATTEST (#2, R=10)", C.code],
-    ["COMPASS2* (#3, R=10)", C.oursLight],
-    ["COMPASS2-High* (#1, R=10)", C.ours],
+    ["RAX", C.agent],
+    ["ATTEST (#2)", C.code],
+    ["COMPASS2* (#3)", C.oursLight],
+    ["COMPASS2-High* (#1)", C.ours],
   ];
   const PLUS_LB = [
-    { name: "COMPASS2-High* (Hybrid R=10)", val: 65.50, color: C.ours, ours: true, starNote: true, note: "#1 · ~1.1 rebuilds/ep" },
-    { name: "ATTEST (Code, R=10)", val: 58.69, color: C.code, note: "#2 · Code" },
-    { name: "COMPASS2* (Clean R=10)", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "#3 · ~0.5 rebuilds/ep" },
-    { name: "PoliAct-CA1-Preview (R=10)", val: 49.81, color: C.agent, note: "Agent" },
-    { name: "RAX (Code, R=10)", val: 46.50, color: C.code, note: "Code" },
-    { name: "ASPIRE (Code, R=10)", val: 42.75, color: C.code, note: "Code" },
-    { name: "One-Shot Embodied-Astra (R=0)", val: 35.12, color: C.agent, note: "Online VLM" },
-    { name: "Embodied-Astra (ZS)", val: 24.25, color: C.agent, note: "Online VLM" },
-    { name: "3-tier Astra (Agent+VLA, ZS)", val: 8.75, color: C.agent, note: "Online VLM + VLA" },
-    { name: "GPS-VLA 2.2× (VLA, ZS)", val: 4.29, color: C.base, base: true, note: "Best VLA" },
-    { name: "FrameSamp+Modul (VLA, ZS)", val: 2.38, color: C.vla, note: "Perceptual VLA" },
+    { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, note: "#1 · ~1.1 rebuilds/ep" },
+    { name: "ATTEST", val: 58.69, color: C.code, note: "#2" },
+    { name: "COMPASS2*", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "#3 · ~0.5 rebuilds/ep" },
+    { name: "PoliAct-CA1-Preview", val: 49.81, color: C.agent },
+    { name: "RAX", val: 46.50, color: C.code },
+    { name: "ASPIRE", val: 42.75, color: C.code },
+    { name: "One-Shot Embodied-Astra", val: 35.12, color: C.agent },
+    { name: "Embodied-Astra", val: 24.25, color: C.agent },
+    { name: "3-tier Astra", val: 8.75, color: C.agent },
+    { name: "GPS-VLA (2.2×)", val: 4.29, color: C.base, base: true, note: "best VLA" },
+    { name: "FrameSamp+Modul", val: 2.38, color: C.vla },
   ];
 
   const plusLbEl = document.getElementById("chart-sim-plus-lb");
@@ -499,25 +495,24 @@
     setLegend("legend-sim-plus", PLUS_LEGEND_LB);
     horizontalBars(plusLbEl, PLUS_LB, {
       width: 900,
-      rowH: 30,
-      left: 246,
-      right: 205,
+      rowH: 27,
+      left: 205,
+      right: 195,
       max: 75,
       ticks: [0, 20, 40, 60],
-      label: "RoboMME-Plus official leaderboard comparison",
+      label: "RoboMME-Plus official leaderboard",
     });
 
-    const PLUS_SUITE_SERIES = [
-      { key: "rax", name: "RAX", color: C.agent },
-      { key: "attest", name: "ATTEST", color: C.code },
-      { key: "c2", name: "COMPASS2*", color: C.oursLight, highlight: true },
-      { key: "high", name: "COMPASS2-High*", color: C.ours, highlight: true },
-    ];
     groupedBars(
       plusSuiteEl,
       ["Counting", "Permanence", "Reference", "Imitation"],
-      PLUS_SUITE_SERIES,
-      { width: 510, height: 265, groupFont: 12.5, label: "RoboMME-Plus success rate by memory suite" }
+      [
+        { key: "rax", name: "RAX", color: C.agent },
+        { key: "attest", name: "ATTEST", color: C.code },
+        { key: "c2", name: "COMPASS2*", color: C.oursLight, highlight: true },
+        { key: "high", name: "COMPASS2-High*", color: C.ours, highlight: true },
+      ],
+      { width: 510, height: 250, groupFont: 12.5, label: "RoboMME-Plus suites" }
     )({
       max: 90,
       ticks: [0, 25, 50, 75],
@@ -533,12 +528,12 @@
 
     groupedBars(
       plusDiffEl,
-      ["Easy (160)", "Medium (240)", "Hard (400)", "Overall (800)"],
+      ["Easy", "Medium", "Hard", "Overall"],
       [{ key: "high", name: "COMPASS2-High*", color: C.ours, highlight: true }],
-      { width: 370, height: 265, pad: 0.24, groupFont: 12, label: "COMPASS2-High* success rate by difficulty on RoboMME-Plus" }
+      { width: 370, height: 250, pad: 0.24, groupFont: 12.5, label: "COMPASS2-High* by difficulty" }
     )({
       max: 100,
-      ticks: [0, 25, 50, 75, 100],
+      ticks: [0, 50, 100],
       tickSuffix: "%",
       fmt: (v) => v.toFixed(1) + "%",
       data: {
@@ -547,7 +542,7 @@
     });
   }
 
-  // ---------- view toggles inside each simulation chart card ----------
+  // ---------- view toggles ----------
   const LEGENDS = {
     "rf:policies": ["legend-sim-rf", RF_LEGEND_POLICIES],
     "rf:overall": ["legend-sim-rf", RF_LEGEND_ARMS],

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/static/css/fonts.css">
 <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="/static/css/style.css?v=r49">
-<link rel="stylesheet" href="sim.css?v=p2">
+<link rel="stylesheet" href="sim.css?v=p3">
 </head>
 <body>
 
@@ -339,115 +339,102 @@
 
 <section class="wrap" id="sim">
   <h2>Simulation Benchmarks</h2>
-  <p class="lede">Beyond our real-robot hardware suite, we evaluate <span class="sc">C<small>OMPASS</small></span> on three public simulation benchmarks covering dual-arm instruction following and long-horizon, dynamic-scene memory manipulation—steering a frozen <span data-tex="\pi_{0.5}"></span> policy throughout.</p>
+  <p class="lede">We further evaluate <span class="sc">C<small>OMPASS</small></span> on three public simulation benchmarks, steering a frozen <span data-tex="\pi_{0.5}"></span> policy throughout.</p>
 
-  <div class="stats sim-stats" aria-label="Simulation benchmark highlights">
+  <div class="stats sim-stats" aria-label="Simulation highlights">
     <a class="stat sim-stat" href="#sim-rf">
-      <div class="sim-stat-head"><span class="sim-stat-name">RoboFollow</span><span class="sim-pill neutral">Pure <span class="sc">C<small>OMPASS</small></span> · 0 online queries</span></div>
+      <div class="sim-stat-name">RoboFollow</div>
       <div class="num"><span class="from">47.3%</span> → <span>92.7%</span></div>
-      <div class="lbl">Avg CR across 16 scene × level cells vs. 9 VLA/WAM paper baselines</div>
+      <div class="lbl">Avg CR vs. 9 VLA/WAM baselines · 0 online queries</div>
     </a>
     <a class="stat sim-stat" href="#sim-mme">
-      <div class="sim-stat-head"><span class="sim-stat-name">RoboMME (Regular)</span><span class="sim-pill">Tied #1 · $0 eval API</span></div>
+      <div class="sim-stat-name">RoboMME</div>
       <div class="num"><span class="from">17.9%</span> → <span>99.6%</span></div>
-      <div class="lbl">797/800 official test episodes (93.6% demo-only, 0 rollouts)</div>
+      <div class="lbl">Tied #1 (797/800) · 0 online queries</div>
     </a>
     <a class="stat sim-stat" href="#sim-plus">
-      <div class="sim-stat-head"><span class="sim-stat-name">RoboMME-Plus</span><span class="sim-pill gold">#1 Leaderboard · <span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span></span></div>
+      <div class="sim-stat-name">RoboMME-Plus</div>
       <div class="num"><span class="from">4.3%</span> → <span>65.5%</span></div>
-      <div class="lbl">524/800 official test episodes vs. best VLA (4.3%) &amp; #2 ATTEST (58.7%)</div>
+      <div class="lbl">#1 overall (524/800) · <span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span></div>
     </a>
   </div>
 
   <!-- S1: RoboFollow -->
   <div class="sim-subhead" id="sim-rf">
-    <h3 class="sub"><span class="q">S1</span>RoboFollow — Dual-arm instruction following (<span class="sc">C<small>OMPASS</small></span>, 0 online queries)</h3>
+    <h3 class="sub"><span class="q">S1</span>RoboFollow</h3>
+    <span class="sim-meta-links"><a href="https://arxiv.org/abs/2609.25636" target="_blank" rel="noopener">Paper ↗</a> · <a href="https://github.com/AutoLab-SAI-SJTU/RoboFollow" target="_blank" rel="noopener">Benchmark ↗</a></span>
   </div>
   <div class="chart-card">
     <div class="chart-head">
       <div class="seg" role="group" aria-label="RoboFollow view" data-sim-group="rf">
         <button class="on" data-sim-view="policies">Policy Baselines</button>
         <button data-sim-view="overall">5-Arm Ablation</button>
-        <button data-sim-view="levels">By Difficulty (L0–L3)</button>
+        <button data-sim-view="levels">By Level</button>
       </div>
       <div class="legend" id="legend-sim-rf"></div>
     </div>
     <div class="sim-panel" data-sim-panel="rf:policies"><div id="chart-sim-rf-policies" class="sim-hbar"></div></div>
     <div class="sim-panel" data-sim-panel="rf:overall" hidden><div id="chart-sim-rf-overall" class="chart"></div></div>
     <div class="sim-panel" data-sim-panel="rf:levels" hidden><div id="chart-sim-rf-levels" class="chart"></div></div>
-    <p class="sim-chart-note">Nine fine-tuned VLA/WAM baselines (OpenVLA-OFT through <span data-tex="\pi_{0.5}"></span>) are reported from Table 1 of the RoboFollow paper (arXiv:2609.25636, Avg CR over S1–S4 × L0–L3). Our frozen <span data-tex="\pi_{0.5}"></span> and <span class="sc">C<small>OMPASS</small></span> arms are evaluated on the 276 held-out layouts under the same 16-cell Avg CR definition (500 action targets/ep, 1 compile call/layout via GPT-6.1-Sol, 0 online VLM queries during control).</p>
   </div>
   <div class="rows">
-    <div class="rrow"><div class="rkey"><span class="rtag">vs. 9 Policy Baselines</span><h4>Outperforms every fine-tuned VLA &amp; WAM</h4><div class="rmetric"><span class="from">47.3%</span>→<span class="to">92.7%</span> <small>Avg CR</small></div></div><p>In the RoboFollow paper, even the strongest fine-tuned policy (<span data-tex="\pi_{0.5}"></span>, 47.3% Avg CR; ACoT-VLA 42.5%; <span data-tex="\pi_0"></span> 38.9%; FAST-WAM 30.3%) collapses under layout and semantic shifts. Steering the frozen <span data-tex="\pi_{0.5}"></span> policy with <span class="sc">C<small>OMPASS</small></span> raises Avg CR from 49.5% to 92.7% (pooled 118 → 259 of 276, 93.8%) with zero online VLM queries.</p></div>
-    <div class="rrow"><div class="rkey"><span class="rtag">5-Arm Interface Ablation</span><h4>Mirrors real-robot Q2 &amp; Q4 in simulation</h4><div class="rmetric">+23.3 <small>to</small> +28.1 <small>pp</small></div></div><p>On the exact same 276 held-out layouts and frozen <span data-tex="\pi_{0.5}"></span>, <span class="sc">C<small>OMPASS</small></span> (adaptive <span data-tex="W_k"></span>, 92.7%) outperforms <span class="sc">C<small>OMPASS</small></span>-language (69.4%) and <span class="sc">C<small>OMPASS</small></span>-waypoint (64.6%), confirming that language subgoals break down on spatial routing (L1/L3) and one-shot waypoints leave contact unchecked.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag">9 Policy Baselines</span><h4>Outperforms every fine-tuned VLA and WAM.</h4><div class="rmetric"><span class="from">47.3%</span>→<span class="to">92.7%</span></div></div><p>Steering frozen <span data-tex="\pi_{0.5}"></span> with <span class="sc">C<small>OMPASS</small></span> lifts Avg CR to 92.7% (259/276 pooled) with zero online VLM queries.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag">Interface Ablation</span><h4>Mirrors real-robot Q2 and Q4 in simulation.</h4><div class="rmetric">+23.3 <small>pp</small></div></div><p>Adaptive fields surpass <span class="sc">C<small>OMPASS</small></span>-language (69.4%) and <span class="sc">C<small>OMPASS</small></span>-waypoint (64.6%) on the exact same 276 held-out layouts.</p></div>
   </div>
-  <div class="sim-links">
-    <a class="sim-link" href="https://arxiv.org/abs/2609.25636" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>RoboFollow Paper (arXiv:2609.25636)</a>
-    <a class="sim-link" href="https://github.com/AutoLab-SAI-SJTU/RoboFollow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>RoboFollow Benchmark</a>
-  </div>
+  <p class="capnote">Avg CR (%) across 4 scenes × L0–L3; policy baselines from RoboFollow Table 1, our arms on 276 held-out layouts.</p>
 
-  <!-- S2: RoboMME Regular -->
+  <!-- S2: RoboMME -->
   <div class="sim-subhead" id="sim-mme">
-    <h3 class="sub"><span class="q">S2</span>RoboMME (Regular) — Long-horizon memory (<span class="sc">C<small>OMPASS</small></span>, 0 online queries, $0 eval API)</h3>
+    <h3 class="sub"><span class="q">S2</span>RoboMME (Regular)</h3>
+    <span class="sim-meta-links"><a href="https://robomme.github.io/leaderboard.html" target="_blank" rel="noopener">Leaderboard ↗</a> · <a href="https://github.com/compass-field/compass2-robomme-plus" target="_blank" rel="noopener">Code ↗</a></span>
   </div>
   <div class="chart-card">
     <div class="chart-head">
-      <div class="seg" role="group" aria-label="RoboMME Regular view" data-sim-group="mme">
-        <button class="on" data-sim-view="lb">Official Leaderboard</button>
-        <button data-sim-view="suite">By Memory Suite</button>
+      <div class="seg" role="group" aria-label="RoboMME view" data-sim-group="mme">
+        <button class="on" data-sim-view="lb">Leaderboard</button>
+        <button data-sim-view="suite">Memory Suites</button>
       </div>
       <div class="legend" id="legend-sim-mme"></div>
     </div>
     <div class="sim-panel" data-sim-panel="mme:lb"><div id="chart-sim-mme-lb" class="sim-hbar"></div></div>
     <div class="sim-panel" data-sim-panel="mme:suite" hidden><div id="chart-sim-mme-suite" class="chart"></div></div>
-    <p class="sim-chart-note">Official RoboMME <span class="m">test</span> split (16 tasks × 50 episodes = 800 episodes, <span class="m">joint_angle</span> action space, frozen <span class="m">pi05_baseline</span> step 79,999). Both entries complete all 800 test episodes with 0 live VLM calls ($0 evaluation API cost), matching <span class="sc">C<small>OMPASS</small></span>'s compile-once runtime.</p>
   </div>
   <div class="rows">
-    <div class="rrow"><div class="rkey"><span class="rtag">Demo-Only (0 rollouts)</span><h4><span class="sc">C<small>OMPASS</small></span> · 25 train demos/task</h4><div class="rmetric"><span class="from">17.9%</span>→<span class="to">93.6%</span> <small>(749/800)</small></div></div><p>Compiled strictly from 25 official training demonstrations per task with zero simulator interaction during development, raising the frozen <span data-tex="\pi_{0.5}"></span> base policy by +75.7 pp at $0 test-time API cost.</p></div>
-    <div class="rrow"><div class="rkey"><span class="rtag"><span class="m">val</span>-tuned · Tied #1</span><h4><span class="sc">C<small>OMPASS</small></span>-High · 14/16 tasks at 100%</h4><div class="rmetric"><span class="to">99.6%</span> <small>(797/800)</small></div></div><p>Adding <span class="m">val</span>-split refinement while holding out <span class="m">test</span> until freeze achieves 797/800 (+81.7 pp over frozen <span data-tex="\pi_{0.5}"></span>), tying for #1 on the official RoboMME leaderboard while keeping the visuomotor policy completely frozen.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag">Demo-Only · 0 rollouts</span><h4>Strong transfer from 25 demos per task.</h4><div class="rmetric"><span class="from">17.9%</span>→<span class="to">93.6%</span></div></div><p>Compiled without simulator rollouts, raising frozen <span data-tex="\pi_{0.5}"></span> by +75.7 pp at $0 test-time API cost.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag"><span class="m">val</span>-tuned · Tied #1</span><h4>14 of 16 tasks solved at 100%.</h4><div class="rmetric"><span class="to">797/800</span> <small>(99.6%)</small></div></div><p>Ties for #1 on the official leaderboard while keeping <span data-tex="\pi_{0.5}"></span> frozen and making 0 online VLM calls.</p></div>
   </div>
-  <div class="sim-links">
-    <a class="sim-link" href="https://robomme.github.io/leaderboard.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official RoboMME Leaderboard</a>
-    <a class="sim-link" href="https://github.com/RoboMME/robomme_benchmark/pull/51" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Submission PR #51 (Demo-Only)</a>
-    <a class="sim-link" href="https://github.com/RoboMME/robomme_benchmark/pull/53" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Submission PR #53 (High)</a>
-    <a class="sim-link" href="https://github.com/compass-field/compass2-robomme-plus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
-  </div>
+  <p class="capnote">Official test split (800 episodes, frozen <span class="m">pi05_baseline</span>, $0 eval API cost; <a href="https://github.com/RoboMME/robomme_benchmark/pull/51" target="_blank" rel="noopener">PR #51</a>, <a href="https://github.com/RoboMME/robomme_benchmark/pull/53" target="_blank" rel="noopener">PR #53</a>).</p>
 
   <!-- S3: RoboMME-Plus -->
   <div class="sim-subhead" id="sim-plus">
-    <h3 class="sub"><span class="q">S3</span>RoboMME-Plus — Dynamic &amp; occluded memory (<span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span>, selective mid-episode rebuild, #1)</h3>
+    <h3 class="sub"><span class="q">S3</span>RoboMME-Plus</h3>
+    <span class="sim-meta-links"><a href="https://robomme.github.io/plus.html" target="_blank" rel="noopener">Leaderboard ↗</a> · <a href="https://github.com/compass-field/compass2-robomme-plus" target="_blank" rel="noopener">Code ↗</a></span>
   </div>
   <div class="chart-card">
     <div class="chart-head">
       <div class="seg" role="group" aria-label="RoboMME-Plus view" data-sim-group="plus">
-        <button class="on" data-sim-view="lb">Official Leaderboard</button>
-        <button data-sim-view="detail">By Suite &amp; Difficulty</button>
+        <button class="on" data-sim-view="lb">Leaderboard</button>
+        <button data-sim-view="detail">Suites &amp; Difficulty</button>
       </div>
       <div class="legend" id="legend-sim-plus"></div>
     </div>
     <div class="sim-panel" data-sim-panel="plus:lb"><div id="chart-sim-plus-lb" class="sim-hbar"></div></div>
     <div class="sim-panel" data-sim-panel="plus:detail" hidden>
       <div class="two tight">
-        <div><div class="chart-title">Memory suites (Hybrid R=10)</div><div id="chart-sim-plus-suite" class="chart"></div></div>
+        <div><div class="chart-title">Memory suites (R=10)</div><div id="chart-sim-plus-suite" class="chart"></div></div>
         <div><div class="chart-title"><span class="sc">C<small>OMPASS</small></span>2-High<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> by difficulty</div><div id="chart-sim-plus-diff" class="chart"></div></div>
       </div>
     </div>
-    <p class="sim-chart-note">Official RoboMME-Plus <span class="m">test</span> split (16 tasks × 50 episodes = 800 episodes, <span class="m">Hybrid R=10</span> setting, frozen <span class="m">pi05_baseline</span> step 79,999, no policy weights trained on Plus). Hover <span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> or expand the note below for details on <span class="sc">C<small>OMPASS</small></span>2.</p>
   </div>
   <div class="rows">
-    <div class="rrow"><div class="rkey"><span class="rtag">#1 Leaderboard · Hybrid R=10</span><h4><span class="sc">C<small>OMPASS</small></span>2-High<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> · On-demand rebuilds</h4><div class="rmetric"><span class="to">65.5%</span> <small>(524/800)</small></div></div><p>When premise checks detect conveyor motion, cup swaps, or occlusion, the runtime triggers a selective mid-episode field rebuild (~1.10 VLM calls/ep, ≈$25 across 800 eps) while keeping the frozen <span data-tex="\pi_{0.5}"></span> policy in closed-loop control—outperforming #2 ATTEST (+6.8 pp), RAX (+19.0 pp), ASPIRE (+22.8 pp), and the best VLA (+61.2 pp).</p></div>
-    <div class="rrow"><div class="rkey"><span class="rtag">#3 Leaderboard · Clean R=10</span><h4><span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> · Two audited clean runs</h4><div class="rmetric"><span class="to">55.5%</span> → <span class="to">65.5%</span></div></div><p>Both audited clean-room meta-skill submissions (<span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> at 444/800 with ~0.48 calls/ep and <span class="sc">C<small>OMPASS</small></span>2-High<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> at 524/800) train zero new policy weights on RoboMME-Plus and release full per-task programs and development logs.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag">#1 Leaderboard</span><h4><span class="sc">C<small>OMPASS</small></span>2-High<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> handles dynamic scenes.</h4><div class="rmetric"><span class="to">65.5%</span> <small>(524/800)</small></div></div><p>On-demand mid-episode rebuilds (~1.1 calls/ep) lead #2 ATTEST by +6.8 pp and the best VLA by +61.2 pp.</p></div>
+    <div class="rrow"><div class="rkey"><span class="rtag">Audited Hybrid R=10</span><h4>Zero policy weights trained on Plus.</h4><div class="rmetric"><span class="to">55.5%</span> → <span class="to">65.5%</span></div></div><p>Both audited clean runs (<span class="sc">C<small>OMPASS</small></span>2<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> #3 and <span class="sc">C<small>OMPASS</small></span>2-High<span class="sim-star" tabindex="0" aria-label="Note on COMPASS2">*</span> #1) steer the identical frozen <span data-tex="\pi_{0.5}"></span> checkpoint.</p></div>
   </div>
-  <div class="sim-links">
-    <a class="sim-link" href="https://robomme.github.io/plus.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Official RoboMME-Plus Leaderboard</a>
-    <a class="sim-link" href="https://github.com/RoboMME/robomme_benchmark/pull/47" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Submission PR #47 (High, #1)</a>
-    <a class="sim-link" href="https://github.com/RoboMME/robomme_benchmark/pull/38" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Submission PR #38 (Clean, #3)</a>
-    <a class="sim-link" href="https://github.com/compass-field/compass2-robomme-plus" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code &amp; Audit Logs</a>
-  </div>
+  <p class="capnote">Official test split (800 episodes, Hybrid R=10, frozen <span class="m">pi05_baseline</span>; <a href="https://github.com/RoboMME/robomme_benchmark/pull/38" target="_blank" rel="noopener">PR #38</a>, <a href="https://github.com/RoboMME/robomme_benchmark/pull/47" target="_blank" rel="noopener">PR #47</a>).</p>
 
   <details class="sim-footnote">
-    <summary><sup>*</sup> Note on <span class="sc">C<small>OMPASS</small></span>2 naming &amp; scope</summary>
-    <p>While the next-generation <span class="sc">C<small>OMPASS</small></span> architecture remains under active development, the RoboMME-Plus entries marked <b><span class="sc">C<small>OMPASS</small></span>2<sup>*</sup></b> / <b><span class="sc">C<small>OMPASS</small></span>2-High<sup>*</sup></b> represent a <b>minimal extension of <span class="sc">C<small>OMPASS</small></span></b>: keeping the same compiled task field and frozen-policy control loop, while allowing the agent to trigger an <b>on-demand mid-episode field rebuild</b> when premise checks detect dynamic scene changes or occlusion. On static layouts (<b>RoboFollow</b> and <b>RoboMME Regular</b>), no mid-episode rebuild is needed and all test episodes run with <b>zero online VLM queries</b> during control, matching <span class="sc">C<small>OMPASS</small></span> verbatim (the RoboMME Regular submissions share the same public repository and appear as <span class="m">COMPASS2</span> / <span class="m">COMPASS2-High</span> on the official leaderboard).</p>
+    <summary><sup>*</sup> Note on <span class="sc">C<small>OMPASS</small></span>2</summary>
+    <p>Next-generation <span class="sc">C<small>OMPASS</small></span> is still under active development. Here, <b><span class="sc">C<small>OMPASS</small></span>2<sup>*</sup></b> / <b><span class="sc">C<small>OMPASS</small></span>2-High<sup>*</sup></b> denote a minimal extension of <span class="sc">C<small>OMPASS</small></span> that allows the agent to trigger an on-demand mid-episode field rebuild when dynamic changes or occlusion invalidate the initial field (on static RoboFollow and RoboMME Regular layouts, execution uses 0 online VLM queries; the RoboMME Regular entries share the same repository on the leaderboard).</p>
   </details>
 </section>
 
@@ -494,6 +481,6 @@
 <script src="/static/vendor/katex/katex.min.js"></script>
 <script src="/static/js/main.js?v=r48"></script>
 <script src="puzzle2d.js?v=p1"></script>
-<script src="sim.js?v=p2"></script>
+<script src="sim.js?v=p3"></script>
 </body>
 </html>

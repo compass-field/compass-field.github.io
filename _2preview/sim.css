@@ -19,89 +19,43 @@
   box-shadow: 0 4px 18px rgba(42, 85, 148, .08);
   transform: translateY(-1px);
 }
-.sim-stat-head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
-}
 .sim-stat-name {
-  font-size: 14px;
+  margin-bottom: 6px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -.01em;
-}
-.sim-pill {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .02em;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.sim-pill.gold {
-  background: #fdf2d6;
-  color: #9a6700;
-}
-.sim-pill.neutral {
-  background: #eef1f5;
+  letter-spacing: .04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-/* ---------- subsection header & links ---------- */
+/* ---------- subsection header with quiet right-aligned links ---------- */
 .sim-subhead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin-top: 42px;
+  gap: 6px 16px;
+  margin-top: 40px;
 }
 .sim-subhead h3.sub {
   margin: 0;
 }
-.sim-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-}
-.sim-link {
+.sim-meta-links {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 13px;
+  gap: 10px;
+  font-size: 13.5px;
   font-weight: 500;
+  color: var(--muted);
+}
+.sim-meta-links a {
   color: var(--accent);
-  transition: border-color .15s ease, background .15s ease;
-}
-.sim-link:hover {
-  text-decoration: none;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.sim-link svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* ---------- horizontal ranked leaderboard charts ---------- */
 .sim-hbar {
   position: relative;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .sim-hbar svg {
   display: block;
@@ -111,12 +65,6 @@
 }
 .sim-hbar .sim-star-row {
   cursor: help;
-}
-.sim-chart-note {
-  margin: 8px 2px 4px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
 }
 .sim-panel[hidden] {
   display: none !important;
@@ -144,13 +92,13 @@
 .sim-popover {
   position: fixed;
   z-index: 60;
-  max-width: 390px;
-  padding: 12px 15px;
+  max-width: 360px;
+  padding: 11px 14px;
   border: 1px solid #cddaf0;
   border-left: 3.5px solid var(--accent);
   border-radius: 10px;
   background: rgba(255, 255, 255, .98);
-  box-shadow: 0 10px 30px rgba(20, 40, 80, .16), 0 2px 6px rgba(0, 0, 0, .06);
+  box-shadow: 0 10px 28px rgba(20, 40, 80, .15), 0 2px 6px rgba(0, 0, 0, .06);
   font: 400 13.5px/1.55 Inter, system-ui, -apple-system, sans-serif;
   color: var(--text);
   pointer-events: none;
@@ -168,7 +116,7 @@
 }
 .sim-popover .sim-pop-title {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: .04em;
@@ -178,11 +126,7 @@
 
 /* ---------- collapsed footnote below RoboMME-Plus (hidden by default) ---------- */
 .sim-footnote {
-  margin-top: 18px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--soft);
+  margin-top: 14px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -190,30 +134,14 @@
   cursor: pointer;
   font-weight: 600;
   color: var(--accent);
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.sim-footnote summary::-webkit-details-marker {
-  display: none;
-}
-.sim-footnote summary::before {
-  content: "▸";
-  font-size: 12px;
-  transition: transform .15s ease;
-}
-.sim-footnote[open] summary::before {
-  transform: rotate(90deg);
 }
 .sim-footnote p {
-  margin: 10px 0 0;
-  font-size: 14.5px;
+  margin: 8px 0 0;
+  font-size: 14px;
   line-height: 1.6;
-  color: var(--text);
+  color: var(--muted);
 }
 
-/* ---------- responsive ---------- */
 @media (max-width: 760px) {
   .sim-stat .num {
     font-size: 24px;
