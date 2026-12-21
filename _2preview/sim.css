@@ -1,5 +1,62 @@
 /* Simulation Benchmarks section styles (extends /static/css/style.css) */
 
+/* ---------- hero #1 simulation rank strip ---------- */
+.hero-ranks {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.rank-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 6px 15px;
+  border: 1px solid #d4dfee;
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.rank-pill:hover {
+  text-decoration: none;
+  border-color: var(--accent-2);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.rank-pill .rk-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.rank-pill .rk-badge sup {
+  font-size: .78em;
+  margin-left: 1px;
+}
+.rank-pill b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.rank-pill .rk-val {
+  color: var(--accent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.rk-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* ---------- 3-card benchmark summary strip ---------- */
 .sim-stats {
   margin-top: 22px !important;
