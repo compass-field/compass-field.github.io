@@ -10,10 +10,8 @@
     ours: "#2A5594",
     oursLight: "#4E7FC4",
     oursSoft: "#EBF2FC",
-    vla: "#B6BDC6",
-    agent: "#D9A441",
-    code: "#6BA672",
-    codeLight: "#9EC8A3",
+    other: "#C2C8D1",
+    otherDark: "#98A1AE",
     grid: "#E3E6EA",
     axis: "#8A9099",
     ink: "#1D1D1F",
@@ -306,8 +304,7 @@
 
   // ---------- S1: RoboFollow ----------
   const RF_LEGEND_POLICIES = [
-    ["Paper baselines", C.vla],
-    ["Frozen π₀.₅ (held-out)", C.base],
+    ["Other policies", C.other],
     ["COMPASS (fixed Wₖ)", C.fixed],
     ["COMPASS (adaptive Wₖ)", C.ours],
   ];
@@ -322,16 +319,16 @@
   const RF_POLICIES = [
     { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, note: "0 online VLM" },
     { name: "COMPASS (fixed Wₖ)", val: 83.7, color: C.fixed, ours: true, note: "0 online VLM" },
-    { name: "π₀.₅ (our base)", val: 49.5, color: C.base, base: true, note: "held-out" },
-    { name: "π₀.₅ (paper)", val: 47.3, color: C.vla, note: "best paper policy" },
-    { name: "ACoT-VLA", val: 42.5, color: C.vla },
-    { name: "π₀", val: 38.9, color: C.vla },
-    { name: "FAST-WAM", val: 30.3, color: C.vla },
-    { name: "LingBot-VLA", val: 27.4, color: C.vla },
-    { name: "Motus", val: 27.3, color: C.vla },
-    { name: "X-VLA", val: 22.3, color: C.vla },
-    { name: "GR00T N1.6", val: 20.5, color: C.vla },
-    { name: "OpenVLA-OFT", val: 3.5, color: C.vla },
+    { name: "π₀.₅ (our base)", val: 49.5, color: C.otherDark, note: "held-out base" },
+    { name: "π₀.₅ (paper)", val: 47.3, color: C.other, note: "best paper policy" },
+    { name: "ACoT-VLA", val: 42.5, color: C.other },
+    { name: "π₀", val: 38.9, color: C.other },
+    { name: "FAST-WAM", val: 30.3, color: C.other },
+    { name: "LingBot-VLA", val: 27.4, color: C.other },
+    { name: "Motus", val: 27.3, color: C.other },
+    { name: "X-VLA", val: 22.3, color: C.other },
+    { name: "GR00T N1.6", val: 20.5, color: C.other },
+    { name: "OpenVLA-OFT", val: 3.5, color: C.other },
   ];
 
   const RF_SERIES = [
@@ -398,30 +395,27 @@
 
   // ---------- S2: RoboMME (Regular) ----------
   const MME_LEGEND_LB = [
-    ["Frozen π₀.₅", C.base],
-    ["Memory VLAs", C.vla],
-    ["Online Agent", C.agent],
-    ["Code", C.code],
+    ["Other methods", C.other],
     ["COMPASS (Demo-Only)", C.oursLight],
     ["COMPASS-High", C.ours],
   ];
   const MME_LEGEND_SUITE = [
-    ["Frozen π₀.₅", C.base],
-    ["ZoeInside-MemVLA", C.vla],
+    ["Frozen π₀.₅", C.other],
+    ["ZoeInside-MemVLA", C.otherDark],
     ["COMPASS (Demo-Only)", C.oursLight],
     ["COMPASS-High", C.ours],
   ];
   const MME_LB = [
     { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, note: "Tied #1 · $0 eval" },
-    { name: "GigaEvo-Robotics", val: 99.62, color: C.code },
-    { name: "Code-as-Memory", val: 99.38, color: C.code },
-    { name: "Astra-Guide", val: 97.12, color: C.agent },
+    { name: "GigaEvo-Robotics", val: 99.62, color: C.other },
+    { name: "Code-as-Memory", val: 99.38, color: C.other },
+    { name: "Astra-Guide", val: 97.12, color: C.other },
     { name: "COMPASS (Demo-Only)", val: 93.62, color: C.oursLight, ours: true, note: "0 rollouts · $0 eval" },
-    { name: "Embodied-Astra", val: 92.12, color: C.agent },
-    { name: "ZoeInside-MemVLA", val: 88.11, color: C.vla, note: "best VLA" },
-    { name: "SimpleMemVLA (1×)", val: 79.83, color: C.vla },
-    { name: "FrameSamp+Modul", val: 44.51, color: C.vla },
-    { name: "π₀.₅ baseline", val: 17.93, color: C.base, base: true, note: "frozen base" },
+    { name: "Embodied-Astra", val: 92.12, color: C.other },
+    { name: "ZoeInside-MemVLA", val: 88.11, color: C.other, note: "best VLA" },
+    { name: "SimpleMemVLA (1×)", val: 79.83, color: C.other },
+    { name: "FrameSamp+Modul", val: 44.51, color: C.other },
+    { name: "π₀.₅ baseline", val: 17.93, color: C.otherDark, note: "frozen base" },
   ];
 
   const mmeLbEl = document.getElementById("chart-sim-mme-lb");
@@ -442,8 +436,8 @@
       mmeSuiteEl,
       ["Counting", "Permanence", "Reference", "Imitation"],
       [
-        { key: "base", name: "π₀.₅", color: C.base },
-        { key: "vla", name: "ZoeInside-MemVLA", color: C.vla },
+        { key: "base", name: "π₀.₅", color: C.other },
+        { key: "vla", name: "ZoeInside-MemVLA", color: C.otherDark },
         { key: "demo", name: "COMPASS (Demo-Only)", color: C.oursLight, highlight: true },
         { key: "high", name: "COMPASS-High", color: C.ours, highlight: true },
       ],
@@ -464,30 +458,28 @@
 
   // ---------- S3: RoboMME-Plus (COMPASS2* with hover popover) ----------
   const PLUS_LEGEND_LB = [
-    ["Best VLA", C.base],
-    ["Online Agent", C.agent],
-    ["Code (R=10)", C.code],
+    ["Other methods", C.other],
     ["COMPASS2*", C.oursLight],
     ["COMPASS2-High*", C.ours],
   ];
   const PLUS_LEGEND_DETAIL = [
-    ["RAX (Code)", C.codeLight],
-    ["ATTEST (#2, Code)", C.code],
+    ["RAX", C.other],
+    ["ATTEST (#2)", C.otherDark],
     ["COMPASS2* (#3)", C.oursLight],
     ["COMPASS2-High* (#1)", C.ours],
   ];
   const PLUS_LB = [
     { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, note: "#1 · ~1.1 rebuilds/ep" },
-    { name: "ATTEST", val: 58.69, color: C.code, note: "#2" },
+    { name: "ATTEST", val: 58.69, color: C.other, note: "#2" },
     { name: "COMPASS2*", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "#3 · ~0.5 rebuilds/ep" },
-    { name: "PoliAct-CA1-Preview", val: 49.81, color: C.agent },
-    { name: "RAX", val: 46.50, color: C.code },
-    { name: "ASPIRE", val: 42.75, color: C.code },
-    { name: "One-Shot Embodied-Astra", val: 35.12, color: C.agent },
-    { name: "Embodied-Astra", val: 24.25, color: C.agent },
-    { name: "3-tier Astra", val: 8.75, color: C.agent },
-    { name: "GPS-VLA (2.2×)", val: 4.29, color: C.base, base: true, note: "best VLA" },
-    { name: "FrameSamp+Modul", val: 2.38, color: C.vla },
+    { name: "PoliAct-CA1-Preview", val: 49.81, color: C.other },
+    { name: "RAX", val: 46.50, color: C.other },
+    { name: "ASPIRE", val: 42.75, color: C.other },
+    { name: "One-Shot Embodied-Astra", val: 35.12, color: C.other },
+    { name: "Embodied-Astra", val: 24.25, color: C.other },
+    { name: "3-tier Astra", val: 8.75, color: C.other },
+    { name: "GPS-VLA (2.2×)", val: 4.29, color: C.other, note: "best VLA" },
+    { name: "FrameSamp+Modul", val: 2.38, color: C.other },
   ];
 
   const plusLbEl = document.getElementById("chart-sim-plus-lb");
@@ -509,8 +501,8 @@
       plusSuiteEl,
       ["Counting", "Permanence", "Reference", "Imitation"],
       [
-        { key: "rax", name: "RAX", color: C.codeLight },
-        { key: "attest", name: "ATTEST", color: C.code },
+        { key: "rax", name: "RAX", color: C.other },
+        { key: "attest", name: "ATTEST", color: C.otherDark },
         { key: "c2", name: "COMPASS2*", color: C.oursLight, highlight: true },
         { key: "high", name: "COMPASS2-High*", color: C.ours, highlight: true },
       ],
