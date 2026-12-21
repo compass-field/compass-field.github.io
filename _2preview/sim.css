@@ -1,0 +1,157 @@
+/* Simulation Benchmarks section styles (extends /static/css/style.css) */
+
+/* ---------- scope & naming note ---------- */
+.sim-note {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 1px solid #d4dfee;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, #f5f8fd 0%, #f8f9fb 100%);
+}
+.sim-note-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.sim-note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+/* ---------- 3-card benchmark summary strip ---------- */
+.sim-stats {
+  margin-top: 18px !important;
+  padding: 0;
+}
+.sim-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.sim-stat:hover {
+  text-decoration: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 4px 18px rgba(42, 85, 148, .08);
+  transform: translateY(-1px);
+}
+.sim-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.sim-stat-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.sim-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.sim-pill.gold {
+  background: #fdf2d6;
+  color: #9a6700;
+}
+.sim-pill.neutral {
+  background: #eef1f5;
+  color: var(--muted);
+}
+
+/* ---------- subsection header & links ---------- */
+.sim-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 42px;
+}
+.sim-subhead h3.sub {
+  margin: 0;
+}
+.sim-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.sim-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: border-color .15s ease, background .15s ease;
+}
+.sim-link:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.sim-link svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- horizontal ranked leaderboard charts ---------- */
+.sim-hbar {
+  margin-top: 10px;
+}
+.sim-hbar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sim-chart-note {
+  margin: 8px 2px 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.sim-panel[hidden] {
+  display: none !important;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .sim-note {
+    padding: 14px 16px;
+  }
+  .sim-stat .num {
+    font-size: 24px;
+  }
+}
