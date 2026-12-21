@@ -318,7 +318,7 @@
   ];
 
   const RF_POLICIES = [
-    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, goldNote: true, note: "★ #1 · 0 online VLM" },
+    { name: "COMPASS (adaptive Wₖ)", val: 92.7, color: C.ours, ours: true, goldNote: true, note: "★ 1st · 0 online VLM" },
     { name: "COMPASS (fixed Wₖ)", val: 83.7, color: C.fixed, ours: true, note: "0 online VLM" },
     { name: "π₀.₅ (our base)", val: 49.5, color: C.otherDark, note: "held-out base" },
     { name: "π₀.₅ (paper)", val: 47.3, color: C.other, note: "best paper policy" },
@@ -407,7 +407,7 @@
     ["COMPASS-High", C.ours],
   ];
   const MME_LB = [
-    { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, goldNote: true, note: "★ Tied #1 · $0 eval" },
+    { name: "COMPASS-High (val-tuned)", val: 99.62, color: C.ours, ours: true, goldNote: true, note: "★ Tied 1st · $0 eval" },
     { name: "GigaEvo-Robotics", val: 99.62, color: C.other },
     { name: "Code-as-Memory", val: 99.38, color: C.other },
     { name: "Astra-Guide", val: 97.12, color: C.other },
@@ -465,14 +465,14 @@
   ];
   const PLUS_LEGEND_DETAIL = [
     ["RAX", C.other],
-    ["ATTEST (#2)", C.otherDark],
-    ["COMPASS2* (#3)", C.oursLight],
-    ["COMPASS2-High* (#1)", C.ours],
+    ["ATTEST (2nd)", C.otherDark],
+    ["COMPASS2* (3rd)", C.oursLight],
+    ["COMPASS2-High* (1st)", C.ours],
   ];
   const PLUS_LB = [
-    { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, goldNote: true, note: "★ #1 · ~1.1 rebuilds/ep" },
-    { name: "ATTEST", val: 58.69, color: C.other, note: "#2" },
-    { name: "COMPASS2*", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "#3 · ~0.5 rebuilds/ep" },
+    { name: "COMPASS2-High*", val: 65.50, color: C.ours, ours: true, starNote: true, goldNote: true, note: "★ 1st · ~1.1 rebuilds/ep" },
+    { name: "ATTEST", val: 58.69, color: C.other, note: "2nd" },
+    { name: "COMPASS2*", val: 55.50, color: C.oursLight, ours: true, starNote: true, note: "3rd · ~0.5 rebuilds/ep" },
     { name: "PoliAct-CA1-Preview", val: 49.81, color: C.other },
     { name: "RAX", val: 46.50, color: C.other },
     { name: "ASPIRE", val: 42.75, color: C.other },
